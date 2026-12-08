@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
 <title>تقييم غرف فندق حياة المدينة</title>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 550'%3E%3Crect width='1000' height='550' fill='%230a0e1a'/%3E%3Crect x='85' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='240' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='331' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Cpolygon points='369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30' fill='%23A19C96'/%3E%3Crect x='631' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Crect x='722' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='877' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Cpath d='M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z' fill='%23454B7E'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 550'%3E%3Crect width='1000' height='550' fill='%23060810'/%3E%3Crect x='85' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='240' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='331' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Cpolygon points='369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30' fill='%23A19C96'/%3E%3Crect x='631' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Crect x='722' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='877' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Cpath d='M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z' fill='%23454B7E'/%3E%3C/svg%3E">
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -15,7 +15,7 @@
     body {
         font-family: 'IBM Plex Sans Arabic', sans-serif;
         font-weight: 500;
-        background: #0a0e1a;
+        background: #060810;
         direction: rtl;
         color: #e2e8f0;
         line-height: 1.4;
@@ -27,13 +27,13 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        background: #0f121f;
+        background: #0a0d18;
         padding: 12px 16px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 10px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
         border-bottom: 1px solid rgba(212, 163, 115, 0.15);
     }
     .app-header::before {
@@ -56,21 +56,21 @@
         position: sticky;
         top: 57px;
         z-index: 45;
-        background: #0f121f;
+        background: #0a0d18;
         padding: 10px 12px;
         display: flex;
         gap: 8px;
         overflow-x: auto;
         scrollbar-width: none;
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     }
     .buildings-nav::-webkit-scrollbar { display: none; }
     .building-tab {
         flex-shrink: 0;
         padding: 8px 16px;
-        background: #1a1f2e;
-        border: 1.5px solid #2d3348;
+        background: #141928;
+        border: 1.5px solid #232a3d;
         border-radius: 6px;
         color: #94a3b8;
         font-family: inherit;
@@ -84,7 +84,7 @@
     .building-tab.active {
         background: linear-gradient(135deg, #fbbf24, #d4a373);
         border-color: #fbbf24;
-        color: #0a0e1a;
+        color: #060810;
         box-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
     }
 
@@ -97,7 +97,7 @@
 
     /* بطاقة ترحيب */
     .welcome-card {
-        background: linear-gradient(135deg, #1e3a2f, #1a1f2e);
+        background: linear-gradient(135deg, #14281f, #141928);
         border-radius: 10px;
         padding: 20px;
         margin-bottom: 12px;
@@ -158,14 +158,14 @@
     }
 
     .room-card {
-        background: linear-gradient(145deg, #1a1f2e, #0f121f);
+        background: linear-gradient(145deg, #141928, #0a0d18);
         border-radius: 10px;
         border: 1px solid rgba(255, 255, 255, 0.06);
         padding: 18px 12px;
         text-align: center;
         cursor: pointer;
         transition: all 0.2s;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
         position: relative;
         overflow: hidden;
     }
@@ -218,7 +218,7 @@
         position: fixed;
         inset: 0;
         z-index: 100;
-        background: #0a0e1a;
+        background: #060810;
         display: none;
         flex-direction: column;
         overflow: hidden;
@@ -226,13 +226,13 @@
     .room-modal.open { display: flex; }
 
     .room-modal-header {
-        background: #0f121f;
+        background: #0a0d18;
         padding: 14px 16px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         flex-shrink: 0;
     }
     .room-modal-header .rm-title {
@@ -244,8 +244,8 @@
         gap: 8px;
     }
     .room-modal-header .rm-close {
-        background: #1a1f2e;
-        border: 1.5px solid #2d3348;
+        background: #141928;
+        border: 1.5px solid #232a3d;
         color: #94a3b8;
         width: 36px;
         height: 36px;
@@ -268,14 +268,14 @@
         overflow-y: auto;
         padding: 14px 16px 30px;
         scrollbar-width: thin;
-        scrollbar-color: #2d3348 #0b0f1a;
+        scrollbar-color: #232a3d #060810;
     }
     .room-modal-body::-webkit-scrollbar { width: 8px; }
-    .room-modal-body::-webkit-scrollbar-track { background: #0b0f1a; }
-    .room-modal-body::-webkit-scrollbar-thumb { background: #2d3348; border-radius: 4px; }
+    .room-modal-body::-webkit-scrollbar-track { background: #060810; }
+    .room-modal-body::-webkit-scrollbar-thumb { background: #232a3d; border-radius: 4px; }
 
     .room-modal-summary {
-        background: linear-gradient(145deg, #1a1f2e, #0f121f);
+        background: linear-gradient(145deg, #141928, #0a0d18);
         border-radius: 8px;
         padding: 14px 16px;
         margin-bottom: 14px;
@@ -316,7 +316,7 @@
         align-items: flex-start;
         gap: 10px;
         padding: 10px 12px;
-        background: #0f121f;
+        background: #0a0d18;
         border-radius: 6px;
         margin-bottom: 7px;
         border-right: 3px solid #3b82f6;
@@ -384,15 +384,15 @@
         color: #64748b;
         font-weight: 700;
         font-size: 13px;
-        background: #0f121f;
+        background: #0a0d18;
         border-radius: 6px;
     }
 
-    /* حالة عدم التقييم داخل النافذة */
+    /* حالة عدم الفحص داخل النافذة */
     .not-evaluated-msg {
         text-align: center;
         padding: 40px 20px;
-        background: #0f121f;
+        background: #0a0d18;
         border-radius: 8px;
         border: 1px dashed rgba(148, 163, 184, 0.3);
     }
@@ -490,7 +490,7 @@
 
 <script>
 /* ================================================================
-   نقاط فحص الصيانة الموحدة لغرف الفندق (القائمة الجديدة)
+   نقاط فحص الصيانة الموحدة لغرف الفندق
    ================================================================ */
 const CHECK_POINTS = [
     {
@@ -566,8 +566,8 @@ function getRoomsForFloor(floor) {
 }
 
 /* ================================================================
-   بيانات تقييم الغرف: فقط الغرفة 101 مقيّمة (كل النقاط "لا توجد ملاحظات")
-   باقي الغرف غير موجودة في هذا الكائن = لم يتم التقييم
+   بيانات تقييم الغرف: فقط الغرفة 101 مفحوصة (كل النقاط "لا توجد ملاحظات")
+   باقي الغرف غير موجودة في هذا الكائن = لم تفحص
    ================================================================ */
 const roomEvaluations = {
     101: {
@@ -604,7 +604,7 @@ function selectFloor(f) {
 }
 
 /* ================================================================
-   هل الغرفة مقيّمة؟
+   هل الغرفة مفحوصة؟
    ================================================================ */
 function isRoomEvaluated(room) {
     return Object.prototype.hasOwnProperty.call(roomEvaluations, room);
@@ -638,7 +638,7 @@ function renderFloorPage(floor) {
         if (!evaluated) {
             return `
                 <div class="room-card not-evaluated" onclick="openRoomModal(${room})">
-                    <div class="room-badge pending">لم يتم التقييم</div>
+                    <div class="room-badge pending">لم تفحص</div>
                     <div class="room-number">${room}</div>
                     <div class="room-label">غرفة فندقية</div>
                 </div>
@@ -668,13 +668,13 @@ function openRoomModal(room) {
 
     const body = document.getElementById('roomModalBody');
 
-    /* إذا لم يتم تقييم الغرفة */
+    /* إذا لم تفحص الغرفة */
     if (!isRoomEvaluated(room)) {
         body.innerHTML = `
             <div class="not-evaluated-msg">
                 <i class="fas fa-clipboard-question"></i>
-                <div class="ne-title">لم يتم التقييم بعد</div>
-                <div class="ne-sub">هذه الغرفة لم تخضع لعملية فحص الصيانة حتى الآن.<br>يرجى إجراء التقييم في الزيارة القادمة.</div>
+                <div class="ne-title">لم تفحص</div>
+                <div class="ne-sub">هذه الغرفة لم تخضع لعملية فحص الصيانة حتى الآن.<br>يرجى إجراء الفحص في الزيارة القادمة.</div>
             </div>
         `;
         document.getElementById('roomModal').classList.add('open');
