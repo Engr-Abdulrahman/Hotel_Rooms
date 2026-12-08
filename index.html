@@ -204,6 +204,14 @@
         color: #4ade80;
         border-color: rgba(34, 197, 94, 0.4);
     }
+    .room-card .room-badge.pending {
+        background: rgba(148, 163, 184, 0.15);
+        color: #94a3b8;
+        border-color: rgba(148, 163, 184, 0.4);
+    }
+    .room-card.not-evaluated .room-number { color: #64748b; }
+    .room-card.not-evaluated:hover { border-color: #64748b; }
+    .room-card.not-evaluated:hover { box-shadow: 0 6px 20px rgba(148, 163, 184, 0.1); }
 
     /* ===== نافذة الغرفة بملء الشاشة ===== */
     .room-modal {
@@ -345,6 +353,13 @@
         margin-bottom: 3px;
         line-height: 1.45;
     }
+    .point-row .item-sub {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #94a3b8;
+        margin-bottom: 4px;
+        line-height: 1.6;
+    }
     .point-row .item-note {
         font-size: 12px;
         color: #fca5a5;
@@ -371,6 +386,33 @@
         font-size: 13px;
         background: #0f121f;
         border-radius: 6px;
+    }
+
+    /* حالة عدم التقييم داخل النافذة */
+    .not-evaluated-msg {
+        text-align: center;
+        padding: 40px 20px;
+        background: #0f121f;
+        border-radius: 8px;
+        border: 1px dashed rgba(148, 163, 184, 0.3);
+    }
+    .not-evaluated-msg i {
+        font-size: 40px;
+        color: #64748b;
+        margin-bottom: 14px;
+        display: block;
+    }
+    .not-evaluated-msg .ne-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #94a3b8;
+        margin-bottom: 6px;
+    }
+    .not-evaluated-msg .ne-sub {
+        font-size: 13px;
+        color: #64748b;
+        font-weight: 600;
+        line-height: 1.6;
     }
 
     .foot-note {
@@ -448,29 +490,63 @@
 
 <script>
 /* ================================================================
-   نقاط التقييم الموحدة لغرف الفندق
+   نقاط فحص الصيانة الموحدة لغرف الفندق (القائمة الجديدة)
    ================================================================ */
 const CHECK_POINTS = [
-    { key: 'cleanliness',    name: 'النظافة العامة للغرفة',                          icon: 'fa-broom' },
-    { key: 'beds',           name: 'الأسرّة: سلامة المراتب والمفارش',                 icon: 'fa-bed' },
-    { key: 'bathroom',       name: 'الحمام: نظافة وسلامة الأدوات الصحية',             icon: 'fa-bath' },
-    { key: 'ac',             name: 'التكييف: يعمل بشكل جيد ودرجة الحرارة مناسبة',     icon: 'fa-snowflake' },
-    { key: 'tv',             name: 'التلفاز والريموت: يعملان بشكل سليم',              icon: 'fa-tv' },
-    { key: 'lighting',       name: 'الإضاءة: جميع المصابيح تعمل',                     icon: 'fa-lightbulb' },
-    { key: 'furniture',      name: 'الأثاث: سلامة الكراسي والخزائن والمكاتب',         icon: 'fa-chair' },
-    { key: 'doors_locks',    name: 'الأبواب والأقفال: سليمة وتعمل بشكل آمن',          icon: 'fa-door-closed' },
-    { key: 'windows',        name: 'النوافذ والستائر: سليمة وتعمل بسلاسة',            icon: 'fa-window-maximize' },
-    { key: 'minibar',        name: 'المنيبار والثلاجة: نظيفة وتعمل',                   icon: 'fa-wine-bottle' },
-    { key: 'phone',          name: 'الهاتف الداخلي: يعمل',                             icon: 'fa-phone' },
-    { key: 'safe',           name: 'الخزنة: تعمل بشكل سليم',                           icon: 'fa-vault' },
-    { key: 'floor_carpet',   name: 'الأرضية والسجاد: نظيفة وسليمة',                   icon: 'fa-layer-group' },
-    { key: 'walls_paint',    name: 'الجدران والدهان: سليمة ولا تشوهات',               icon: 'fa-paint-roller' },
-    { key: 'balcony',        name: 'الشرفة (إن وجدت): نظيفة وسليمة',                  icon: 'fa-border-all' },
-    { key: 'smoke_detector', name: 'كاشف الدخان: موجود ويعمل',                         icon: 'fa-fire-extinguisher' },
-    { key: 'towels',         name: 'المناشف ومستلزمات الضيافة: متوفرة ونظيفة',        icon: 'fa-soap' },
-    { key: 'wifi',           name: 'الواي فاي: يعمل بسرعة مناسبة',                    icon: 'fa-wifi' },
-    { key: 'room_service',   name: 'خدمة الغرف: متوفرة وسريعة الاستجابة',             icon: 'fa-bell-concierge' },
-    { key: 'noise',          name: 'العزل الصوتي: جيد ولا يوجد إزعاج',                icon: 'fa-volume-low' }
+    {
+        key: 'main_door',
+        name: 'فحص باب الغرفة الرئيسي',
+        sub: 'قفل إلكتروني - عين سحرية - خطة إخلاء - قفل سلسلة - عتبة الباب - دهان الباب - صدادة الباب - مفصلات الباب.',
+        icon: 'fa-door-open'
+    },
+    {
+        key: 'inner_doors',
+        name: 'فحص أبواب الغرفة الداخلية',
+        sub: 'أكرة الباب - مفصلات الباب - دهان الباب - عتبة الباب - تغطية استلس أسفل باب الحمام - صدادات الأبواب.',
+        icon: 'fa-door-closed'
+    },
+    {
+        key: 'furniture',
+        name: 'فحص أثاث الغرفة الأساسي',
+        sub: 'فحص الكوميدينو، الدولاب، وظهر السرير والتأكد من سلامتها - واستيل (L+U).',
+        icon: 'fa-chair'
+    },
+    {
+        key: 'lighting_decor',
+        name: 'فحص إضاءة وديكور الغرفة',
+        sub: 'فحص الأباجورة، التأكد من سلامة المنظر أعلى السرير، ومراجعة علامة القبلة.',
+        icon: 'fa-lightbulb'
+    },
+    {
+        key: 'electronics',
+        name: 'فحص الأجهزة الكهربائية في الغرفة',
+        sub: 'فحص التلفون، الشاشة، الثلاجة، والتأكد من سلامة الأفياش.',
+        icon: 'fa-plug'
+    },
+    {
+        key: 'ac_system',
+        name: 'فحص نظام التكييف',
+        sub: 'تنظيف أو فحص الفلتر، التأكد من عمل المكيف، ومراجعة التوصيلات الكهربائية.',
+        icon: 'fa-snowflake'
+    },
+    {
+        key: 'paint_finish',
+        name: 'فحص دهان وتشطيبات الغرفة',
+        sub: 'مراجعة حالة الدهان، التأكد من عدم وجود تقشر أو تلف في الجدران.',
+        icon: 'fa-paint-roller'
+    },
+    {
+        key: 'bathroom',
+        name: 'فحص مرافق دورة المياه',
+        sub: 'فحص باب الحمام، الأوكرة، حوامل المناديل والمناشف، الأفياش، دهان السقف، وفتحة صيانة السخان والشفاط.',
+        icon: 'fa-bath'
+    },
+    {
+        key: 'corridors',
+        name: 'فحص مرافق الأسياب (الممرات)',
+        sub: 'فحص الإنارة، فتحات الصيانة، كشافات الطوارئ، وصندوق الدفاع المدني.',
+        icon: 'fa-lightbulb'
+    }
 ];
 
 /* ================================================================
@@ -490,74 +566,20 @@ function getRoomsForFloor(floor) {
 }
 
 /* ================================================================
-   بيانات تقييم الغرف (تجريبية)
+   بيانات تقييم الغرف: فقط الغرفة 101 مقيّمة (كل النقاط "لا توجد ملاحظات")
+   باقي الغرف غير موجودة في هذا الكائن = لم يتم التقييم
    ================================================================ */
 const roomEvaluations = {
     101: {
-        cleanliness:   { note: null },
-        beds:          { note: 'المرتبة تحتاج تغيير، فيها انحناء من الجهة اليمنى.' },
-        bathroom:      { note: null },
-        ac:            { note: null },
-        tv:            { note: 'الريموت لا يعمل، يحتاج بطاريات.' },
-        lighting:      { note: null },
-        furniture:     { note: null },
-        doors_locks:   { note: null },
-        windows:       { note: null },
-        minibar:       { note: null },
-        phone:         { note: null },
-        safe:          { note: null },
-        floor_carpet:  { note: 'بقعة صغيرة على السجاد بجانب السرير.' },
-        walls_paint:   { note: null },
-        balcony:       { note: null },
-        smoke_detector:{ note: null },
-        towels:        { note: null },
-        wifi:          { note: 'الإشارة ضعيفة في هذه الغرفة.' },
-        room_service:  { note: null },
-        noise:         { note: null }
-    },
-    102: {
-        cleanliness:   { note: null },
-        beds:          { note: null },
-        bathroom:      { note: 'تسريب ماء بسيط من الصنبور.' },
-        ac:            { note: 'التكييف يصدر صوتاً عالياً.' },
-        tv:            { note: null },
-        lighting:      { note: 'مصباح القراءة بجانب السرير لا يعمل.' },
-        furniture:     { note: null },
-        doors_locks:   { note: null },
-        windows:       { note: null },
-        minibar:       { note: null },
-        phone:         { note: null },
-        safe:          { note: null },
-        floor_carpet:  { note: null },
-        walls_paint:   { note: null },
-        balcony:       { note: null },
-        smoke_detector:{ note: null },
-        towels:        { note: null },
-        wifi:          { note: null },
-        room_service:  { note: null },
-        noise:         { note: null }
-    },
-    205: {
-        cleanliness:   { note: 'الغرفة تحتاج تنظيفاً أعمق، يوجد غبار على الخزائن.' },
-        beds:          { note: null },
-        bathroom:      { note: null },
-        ac:            { note: null },
-        tv:            { note: null },
-        lighting:      { note: null },
-        furniture:     { note: 'كرسي المكتب مكسور من الأسفل.' },
-        doors_locks:   { note: null },
-        windows:       { note: 'الستارة لا تُغلق بالكامل.' },
-        minibar:       { note: null },
-        phone:         { note: null },
-        safe:          { note: 'الخزنة لا تعمل، تحتاج صيانة.' },
-        floor_carpet:  { note: null },
-        walls_paint:   { note: null },
-        balcony:       { note: null },
-        smoke_detector:{ note: null },
-        towels:        { note: null },
-        wifi:          { note: null },
-        room_service:  { note: null },
-        noise:         { note: 'يوجد إزعاج من الشارع في ساعات الليل.' }
+        main_door:      { note: null },
+        inner_doors:    { note: null },
+        furniture:      { note: null },
+        lighting_decor: { note: null },
+        electronics:    { note: null },
+        ac_system:      { note: null },
+        paint_finish:   { note: null },
+        bathroom:       { note: null },
+        corridors:      { note: null }
     }
 };
 
@@ -579,6 +601,13 @@ function selectFloor(f) {
     renderNav();
     renderFloorPage(f);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================================================================
+   هل الغرفة مقيّمة؟
+   ================================================================ */
+function isRoomEvaluated(room) {
+    return Object.prototype.hasOwnProperty.call(roomEvaluations, room);
 }
 
 /* ================================================================
@@ -604,6 +633,18 @@ function renderFloorPage(floor) {
 
     const grid = document.getElementById('roomsGrid');
     grid.innerHTML = rooms.map(room => {
+        const evaluated = isRoomEvaluated(room);
+
+        if (!evaluated) {
+            return `
+                <div class="room-card not-evaluated" onclick="openRoomModal(${room})">
+                    <div class="room-badge pending">لم يتم التقييم</div>
+                    <div class="room-number">${room}</div>
+                    <div class="room-label">غرفة فندقية</div>
+                </div>
+            `;
+        }
+
         const noted = countRoomNotes(room);
         const hasNotes = noted > 0;
         return `
@@ -625,8 +666,23 @@ function openRoomModal(room) {
     currentRoom = room;
     document.getElementById('modalRoomTitle').textContent = `الغرفة ${room}`;
 
-    const ev = roomEvaluations[room] || {};
     const body = document.getElementById('roomModalBody');
+
+    /* إذا لم يتم تقييم الغرفة */
+    if (!isRoomEvaluated(room)) {
+        body.innerHTML = `
+            <div class="not-evaluated-msg">
+                <i class="fas fa-clipboard-question"></i>
+                <div class="ne-title">لم يتم التقييم بعد</div>
+                <div class="ne-sub">هذه الغرفة لم تخضع لعملية فحص الصيانة حتى الآن.<br>يرجى إجراء التقييم في الزيارة القادمة.</div>
+            </div>
+        `;
+        document.getElementById('roomModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        return;
+    }
+
+    const ev = roomEvaluations[room];
 
     let noted = 0;
     CHECK_POINTS.forEach(p => {
@@ -660,6 +716,7 @@ function openRoomModal(room) {
                 </div>
                 <div class="item-body">
                     <div class="item-name">${p.name}</div>
+                    <div class="item-sub">${p.sub}</div>
                     ${noteHtml}
                 </div>
             </div>
