@@ -346,19 +346,21 @@
         border-color: rgba(239, 68, 68, 0.35);
     }
     .point-row .item-body { flex: 1; min-width: 0; }
-    .point-row .item-name {
-        font-size: 12.5px;
-        font-weight: 700;
-        color: #e2e8f0;
-        margin-bottom: 3px;
-        line-height: 1.45;
-    }
+
+    /* الترتيب الجديد: الوصف أولاً، ثم العنوان، ثم الحالة */
     .point-row .item-sub {
         font-size: 11.5px;
         font-weight: 600;
         color: #94a3b8;
         margin-bottom: 4px;
         line-height: 1.6;
+    }
+    .point-row .item-name {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-bottom: 4px;
+        line-height: 1.45;
     }
     .point-row .item-note {
         font-size: 12px;
@@ -555,13 +557,28 @@ const CHECK_POINTS = [
 const FLOORS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 /* ================================================================
-   توليد الغرف لكل دور (101-108، 201-208، ...)
+   توليد الغرف لكل دور
+   - الأدوار 1-7: 9 غرف (101-103، 104A، 104B، 105-108)
+   - الدور 8: 4 غرف فقط (801-804)
    ================================================================ */
 function getRoomsForFloor(floor) {
     const rooms = [];
-    for (let i = 1; i <= 8; i++) {
-        rooms.push(floor * 100 + i);
+    if (floor === 8) {
+        for (let i = 1; i <= 4; i++) {
+            rooms.push(floor * 100 + i);
+        }
+        return rooms;
     }
+    // الأدوار 1-7
+    rooms.push(floor * 100 + 1);   // 101
+    rooms.push(floor * 100 + 2);   // 102
+    rooms.push(floor * 100 + 3);   // 103
+    rooms.push(`${floor * 100 + 4}A`); // 104A
+    rooms.push(`${floor * 100 + 4}B`); // 104B
+    rooms.push(floor * 100 + 5);   // 105
+    rooms.push(floor * 100 + 6);   // 106
+    rooms.push(floor * 100 + 7);   // 107
+    rooms.push(floor * 100 + 8);   // 108
     return rooms;
 }
 
@@ -570,7 +587,7 @@ function getRoomsForFloor(floor) {
    باقي الغرف غير موجودة في هذا الكائن = لم تفحص
    ================================================================ */
 const roomEvaluations = {
-    101: {
+    '101': {
         main_door:      { note: null },
         inner_doors:    { note: null },
         furniture:      { note: null },
@@ -637,7 +654,7 @@ function renderFloorPage(floor) {
 
         if (!evaluated) {
             return `
-                <div class="room-card not-evaluated" onclick="openRoomModal(${room})">
+                <div class="room-card not-evaluated" onclick="openRoomModal('${room}')">
                     <div class="room-badge pending">لم تفحص</div>
                     <div class="room-number">${room}</div>
                     <div class="room-label">غرفة فندقية</div>
@@ -648,7 +665,7 @@ function renderFloorPage(floor) {
         const noted = countRoomNotes(room);
         const hasNotes = noted > 0;
         return `
-            <div class="room-card" onclick="openRoomModal(${room})">
+            <div class="room-card" onclick="openRoomModal('${room}')">
                 <div class="room-badge ${hasNotes ? '' : 'ok'}">
                     ${hasNotes ? noted + ' ملاحظة' : 'سليمة'}
                 </div>
@@ -699,6 +716,7 @@ function openRoomModal(room) {
         </div>
     `;
 
+    /* الترتيب الجديد: الوصف (sub) أولاً، ثم اسم العنوان (name)، ثم الحالة (note / ok) */
     const pointsHtml = CHECK_POINTS.map(p => {
         const entry = (ev[p.key]) || { note: null };
         const hasNote = !!entry.note;
@@ -715,8 +733,8 @@ function openRoomModal(room) {
                     <i class="fas ${p.icon}"></i>
                 </div>
                 <div class="item-body">
-                    <div class="item-name">${p.name}</div>
                     <div class="item-sub">${p.sub}</div>
+                    <div class="item-name">${p.name}</div>
                     ${noteHtml}
                 </div>
             </div>
