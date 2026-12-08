@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>تقييم غرف فندق حياة المدينة</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 550'%3E%3Crect width='1000' height='550' fill='%230a0e1a'/%3E%3Crect x='85' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='240' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='331' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Cpolygon points='369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30' fill='%23A19C96'/%3E%3Crect x='631' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Crect x='722' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='877' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Cpath d='M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z' fill='%23454B7E'/%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 500;
+        background: #0a0e1a;
+        direction: rtl;
+        color: #e2e8f0;
+        line-height: 1.4;
+        min-height: 100vh;
+    }
+
+    /* ===== الهيدر ===== */
+    .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #0f121f;
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+    }
+    .app-header::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 3px;
+        background: linear-gradient(90deg, #2ecc71, #8b5cf6, #fbbf24);
+    }
+    .app-header .brand { display: flex; align-items: center; gap: 10px; }
+    .app-header .brand svg { width: 70px; height: auto; }
+    .app-header .brand .brand-text {
+        font-size: 15px;
+        font-weight: 800;
+        color: #fbbf24;
+    }
+
+    /* ===== شريط التنقل بين الأدوار ===== */
+    .buildings-nav {
+        position: sticky;
+        top: 57px;
+        z-index: 45;
+        background: #0f121f;
+        padding: 10px 12px;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .buildings-nav::-webkit-scrollbar { display: none; }
+    .building-tab {
+        flex-shrink: 0;
+        padding: 8px 16px;
+        background: #1a1f2e;
+        border: 1.5px solid #2d3348;
+        border-radius: 6px;
+        color: #94a3b8;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    .building-tab:hover { border-color: #fbbf24; color: #fbbf24; }
+    .building-tab.active {
+        background: linear-gradient(135deg, #fbbf24, #d4a373);
+        border-color: #fbbf24;
+        color: #0a0e1a;
+        box-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+    }
+
+    .app-content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 16px;
+        padding-bottom: 30px;
+    }
+
+    /* بطاقة ترحيب */
+    .welcome-card {
+        background: linear-gradient(135deg, #1e3a2f, #1a1f2e);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 12px;
+        border: 1px solid rgba(74, 222, 128, 0.2);
+    }
+    .welcome-card .greet-hello {
+        font-size: 14px;
+        color: #94a3b8;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+    .welcome-card .greet-name {
+        font-size: 20px;
+        font-weight: 800;
+        color: #e2e8f0;
+        word-break: break-word;
+    }
+
+    /* إحصائية واحدة - بدون مستطيل محيط */
+    .stat-single {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 8px 4px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+    .stat-single .sum-label {
+        font-size: 14px;
+        color: #94a3b8;
+        font-weight: 700;
+    }
+    .stat-single .sum-right {
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+    }
+    .stat-single .sum-value {
+        font-size: 26px;
+        font-weight: 800;
+        color: #60a5fa;
+        letter-spacing: -0.5px;
+    }
+    .stat-single .sum-sub { font-size: 12px; color: #64748b; font-weight: 700; }
+
+    /* شبكة الغرف */
+    .rooms-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    @media (min-width: 500px) {
+        .rooms-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .room-card {
+        background: linear-gradient(145deg, #1a1f2e, #0f121f);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 18px 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+    .room-card:hover {
+        border-color: #fbbf24;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(251, 191, 36, 0.15);
+    }
+    .room-card:active { transform: scale(0.98); }
+    .room-card .room-number {
+        font-size: 22px;
+        font-weight: 800;
+        color: #fbbf24;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+    }
+    .room-card .room-label {
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 600;
+    }
+    .room-card .room-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .room-card .room-badge.ok {
+        background: rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+        border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    /* ===== نافذة الغرفة بملء الشاشة ===== */
+    .room-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #0a0e1a;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .room-modal.open { display: flex; }
+
+    .room-modal-header {
+        background: #0f121f;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        flex-shrink: 0;
+    }
+    .room-modal-header .rm-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #fbbf24;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .room-modal-header .rm-close {
+        background: #1a1f2e;
+        border: 1.5px solid #2d3348;
+        color: #94a3b8;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+    .room-modal-header .rm-close:hover {
+        border-color: #ef4444;
+        color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+    }
+
+    .room-modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 16px 30px;
+        scrollbar-width: thin;
+        scrollbar-color: #2d3348 #0b0f1a;
+    }
+    .room-modal-body::-webkit-scrollbar { width: 8px; }
+    .room-modal-body::-webkit-scrollbar-track { background: #0b0f1a; }
+    .room-modal-body::-webkit-scrollbar-thumb { background: #2d3348; border-radius: 4px; }
+
+    .room-modal-summary {
+        background: linear-gradient(145deg, #1a1f2e, #0f121f);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+    .room-modal-summary .rms-label {
+        font-size: 13px;
+        color: #94a3b8;
+        font-weight: 700;
+    }
+    .room-modal-summary .rms-badge {
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .room-modal-summary .rms-badge.has-notes {
+        background: rgba(251, 191, 36, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .room-modal-summary .rms-badge.all-ok {
+        background: rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    /* نقطة تقييم مسطحة */
+    .point-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        background: #0f121f;
+        border-radius: 6px;
+        margin-bottom: 7px;
+        border-right: 3px solid #3b82f6;
+    }
+    .point-row:last-child { margin-bottom: 0; }
+    .point-row.has-note {
+        border-right-color: #ef4444;
+        background: rgba(239, 68, 68, 0.06);
+    }
+    .point-row .item-icon {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        margin-top: 1px;
+        background: rgba(251, 191, 36, 0.1);
+        color: #fbbf24;
+        border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .point-row.has-note .item-icon {
+        background: rgba(239, 68, 68, 0.12);
+        color: #f87171;
+        border-color: rgba(239, 68, 68, 0.35);
+    }
+    .point-row .item-body { flex: 1; min-width: 0; }
+    .point-row .item-name {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-bottom: 3px;
+        line-height: 1.45;
+    }
+    .point-row .item-note {
+        font-size: 12px;
+        color: #fca5a5;
+        line-height: 1.6;
+        word-break: break-word;
+        font-weight: 600;
+    }
+    .point-row .item-note .note-line {
+        display: block;
+        margin-bottom: 3px;
+    }
+    .point-row .item-note .note-line:last-child { margin-bottom: 0; }
+    .point-row .item-status-ok {
+        font-size: 11px;
+        color: #4ade80;
+        font-weight: 700;
+    }
+
+    .empty-msg {
+        text-align: center;
+        padding: 22px;
+        color: #64748b;
+        font-weight: 700;
+        font-size: 13px;
+        background: #0f121f;
+        border-radius: 6px;
+    }
+
+    .foot-note {
+        text-align: center;
+        font-size: 11px;
+        color: #64748b;
+        padding: 16px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+        .app-content { padding: 12px; }
+        .welcome-card { padding: 16px; }
+        .welcome-card .greet-name { font-size: 17px; }
+        .stat-single { padding: 6px 2px; }
+        .stat-single .sum-value { font-size: 22px; }
+        .building-tab { padding: 7px 13px; font-size: 12px; }
+        .room-card { padding: 15px 8px; }
+        .room-card .room-number { font-size: 19px; }
+        .app-header .brand svg { width: 55px; }
+        .app-header .brand .brand-text { font-size: 13px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== الهيدر ===== -->
+<div class="app-header">
+    <div class="brand">
+        <svg viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg" aria-label="شعار فندق حياة المدينة">
+            <rect x="85" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="240" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="331" y="30" width="38" height="490" fill="#A19C96" />
+            <polygon points="369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30" fill="#A19C96" />
+            <rect x="631" y="30" width="38" height="490" fill="#A19C96" />
+            <rect x="722" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="877" y="30" width="38" height="490" fill="#454B7E" />
+            <path d="M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z" fill="#454B7E" />
+        </svg>
+        <div class="brand-text">تقييم غرف فندق حياة المدينة</div>
+    </div>
+</div>
+
+<!-- ===== شريط التنقل بين الأدوار ===== -->
+<div class="buildings-nav" id="buildingsNav"></div>
+
+<!-- ===== المحتوى ===== -->
+<div class="app-content">
+    <div class="welcome-card">
+        <div class="greet-hello">🏨 الدور</div>
+        <div class="greet-name" id="greetName">—</div>
+    </div>
+
+    <div class="stat-single">
+        <div class="sum-label">🛏️ عدد الغرف</div>
+        <div class="sum-right">
+            <span class="sum-value" id="roomsCount">0</span>
+            <span class="sum-sub">غرفة</span>
+        </div>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid"></div>
+
+    <div class="foot-note">© نظام تقييم غرف فندق حياة المدينة</div>
+</div>
+
+<!-- ===== نافذة الغرفة بملء الشاشة ===== -->
+<div class="room-modal" id="roomModal">
+    <div class="room-modal-header">
+        <div class="rm-title"><i class="fas fa-door-open"></i> <span id="modalRoomTitle">—</span></div>
+        <button class="rm-close" onclick="closeRoomModal()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="room-modal-body" id="roomModalBody"></div>
+</div>
+
+<script>
+/* ================================================================
+   نقاط التقييم الموحدة لغرف الفندق
+   ================================================================ */
+const CHECK_POINTS = [
+    { key: 'cleanliness',    name: 'النظافة العامة للغرفة',                          icon: 'fa-broom' },
+    { key: 'beds',           name: 'الأسرّة: سلامة المراتب والمفارش',                 icon: 'fa-bed' },
+    { key: 'bathroom',       name: 'الحمام: نظافة وسلامة الأدوات الصحية',             icon: 'fa-bath' },
+    { key: 'ac',             name: 'التكييف: يعمل بشكل جيد ودرجة الحرارة مناسبة',     icon: 'fa-snowflake' },
+    { key: 'tv',             name: 'التلفاز والريموت: يعملان بشكل سليم',              icon: 'fa-tv' },
+    { key: 'lighting',       name: 'الإضاءة: جميع المصابيح تعمل',                     icon: 'fa-lightbulb' },
+    { key: 'furniture',      name: 'الأثاث: سلامة الكراسي والخزائن والمكاتب',         icon: 'fa-chair' },
+    { key: 'doors_locks',    name: 'الأبواب والأقفال: سليمة وتعمل بشكل آمن',          icon: 'fa-door-closed' },
+    { key: 'windows',        name: 'النوافذ والستائر: سليمة وتعمل بسلاسة',            icon: 'fa-window-maximize' },
+    { key: 'minibar',        name: 'المنيبار والثلاجة: نظيفة وتعمل',                   icon: 'fa-wine-bottle' },
+    { key: 'phone',          name: 'الهاتف الداخلي: يعمل',                             icon: 'fa-phone' },
+    { key: 'safe',           name: 'الخزنة: تعمل بشكل سليم',                           icon: 'fa-vault' },
+    { key: 'floor_carpet',   name: 'الأرضية والسجاد: نظيفة وسليمة',                   icon: 'fa-layer-group' },
+    { key: 'walls_paint',    name: 'الجدران والدهان: سليمة ولا تشوهات',               icon: 'fa-paint-roller' },
+    { key: 'balcony',        name: 'الشرفة (إن وجدت): نظيفة وسليمة',                  icon: 'fa-border-all' },
+    { key: 'smoke_detector', name: 'كاشف الدخان: موجود ويعمل',                         icon: 'fa-fire-extinguisher' },
+    { key: 'towels',         name: 'المناشف ومستلزمات الضيافة: متوفرة ونظيفة',        icon: 'fa-soap' },
+    { key: 'wifi',           name: 'الواي فاي: يعمل بسرعة مناسبة',                    icon: 'fa-wifi' },
+    { key: 'room_service',   name: 'خدمة الغرف: متوفرة وسريعة الاستجابة',             icon: 'fa-bell-concierge' },
+    { key: 'noise',          name: 'العزل الصوتي: جيد ولا يوجد إزعاج',                icon: 'fa-volume-low' }
+];
+
+/* ================================================================
+   الأدوار الثمانية
+   ================================================================ */
+const FLOORS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+/* ================================================================
+   توليد الغرف لكل دور (101-108، 201-208، ...)
+   ================================================================ */
+function getRoomsForFloor(floor) {
+    const rooms = [];
+    for (let i = 1; i <= 8; i++) {
+        rooms.push(floor * 100 + i);
+    }
+    return rooms;
+}
+
+/* ================================================================
+   بيانات تقييم الغرف (تجريبية)
+   ================================================================ */
+const roomEvaluations = {
+    101: {
+        cleanliness:   { note: null },
+        beds:          { note: 'المرتبة تحتاج تغيير، فيها انحناء من الجهة اليمنى.' },
+        bathroom:      { note: null },
+        ac:            { note: null },
+        tv:            { note: 'الريموت لا يعمل، يحتاج بطاريات.' },
+        lighting:      { note: null },
+        furniture:     { note: null },
+        doors_locks:   { note: null },
+        windows:       { note: null },
+        minibar:       { note: null },
+        phone:         { note: null },
+        safe:          { note: null },
+        floor_carpet:  { note: 'بقعة صغيرة على السجاد بجانب السرير.' },
+        walls_paint:   { note: null },
+        balcony:       { note: null },
+        smoke_detector:{ note: null },
+        towels:        { note: null },
+        wifi:          { note: 'الإشارة ضعيفة في هذه الغرفة.' },
+        room_service:  { note: null },
+        noise:         { note: null }
+    },
+    102: {
+        cleanliness:   { note: null },
+        beds:          { note: null },
+        bathroom:      { note: 'تسريب ماء بسيط من الصنبور.' },
+        ac:            { note: 'التكييف يصدر صوتاً عالياً.' },
+        tv:            { note: null },
+        lighting:      { note: 'مصباح القراءة بجانب السرير لا يعمل.' },
+        furniture:     { note: null },
+        doors_locks:   { note: null },
+        windows:       { note: null },
+        minibar:       { note: null },
+        phone:         { note: null },
+        safe:          { note: null },
+        floor_carpet:  { note: null },
+        walls_paint:   { note: null },
+        balcony:       { note: null },
+        smoke_detector:{ note: null },
+        towels:        { note: null },
+        wifi:          { note: null },
+        room_service:  { note: null },
+        noise:         { note: null }
+    },
+    205: {
+        cleanliness:   { note: 'الغرفة تحتاج تنظيفاً أعمق، يوجد غبار على الخزائن.' },
+        beds:          { note: null },
+        bathroom:      { note: null },
+        ac:            { note: null },
+        tv:            { note: null },
+        lighting:      { note: null },
+        furniture:     { note: 'كرسي المكتب مكسور من الأسفل.' },
+        doors_locks:   { note: null },
+        windows:       { note: 'الستارة لا تُغلق بالكامل.' },
+        minibar:       { note: null },
+        phone:         { note: null },
+        safe:          { note: 'الخزنة لا تعمل، تحتاج صيانة.' },
+        floor_carpet:  { note: null },
+        walls_paint:   { note: null },
+        balcony:       { note: null },
+        smoke_detector:{ note: null },
+        towels:        { note: null },
+        wifi:          { note: null },
+        room_service:  { note: null },
+        noise:         { note: 'يوجد إزعاج من الشارع في ساعات الليل.' }
+    }
+};
+
+let currentFloor = 1;
+let currentRoom = null;
+
+/* ================================================================
+   بناء شريط التنقل بين الأدوار
+   ================================================================ */
+function renderNav() {
+    const nav = document.getElementById('buildingsNav');
+    nav.innerHTML = FLOORS.map(f => `
+        <button class="building-tab ${f === currentFloor ? 'active' : ''}" onclick="selectFloor(${f})">الدور ${f}</button>
+    `).join('');
+}
+
+function selectFloor(f) {
+    currentFloor = f;
+    renderNav();
+    renderFloorPage(f);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================================================================
+   عدّاد الملاحظات لغرفة معينة
+   ================================================================ */
+function countRoomNotes(room) {
+    const ev = roomEvaluations[room];
+    if (!ev) return 0;
+    let noted = 0;
+    CHECK_POINTS.forEach(p => {
+        if (ev[p.key] && ev[p.key].note) noted++;
+    });
+    return noted;
+}
+
+/* ================================================================
+   عرض صفحة الدور (بطاقات الغرف)
+   ================================================================ */
+function renderFloorPage(floor) {
+    const rooms = getRoomsForFloor(floor);
+    document.getElementById('greetName').textContent = `الدور ${floor}`;
+    document.getElementById('roomsCount').textContent = rooms.length;
+
+    const grid = document.getElementById('roomsGrid');
+    grid.innerHTML = rooms.map(room => {
+        const noted = countRoomNotes(room);
+        const hasNotes = noted > 0;
+        return `
+            <div class="room-card" onclick="openRoomModal(${room})">
+                <div class="room-badge ${hasNotes ? '' : 'ok'}">
+                    ${hasNotes ? noted + ' ملاحظة' : 'سليمة'}
+                </div>
+                <div class="room-number">${room}</div>
+                <div class="room-label">غرفة فندقية</div>
+            </div>
+        `;
+    }).join('');
+}
+
+/* ================================================================
+   فتح نافذة الغرفة بملء الشاشة
+   ================================================================ */
+function openRoomModal(room) {
+    currentRoom = room;
+    document.getElementById('modalRoomTitle').textContent = `الغرفة ${room}`;
+
+    const ev = roomEvaluations[room] || {};
+    const body = document.getElementById('roomModalBody');
+
+    let noted = 0;
+    CHECK_POINTS.forEach(p => {
+        if (ev[p.key] && ev[p.key].note) noted++;
+    });
+
+    const summaryHtml = `
+        <div class="room-modal-summary">
+            <div class="rms-label">📋 حالة التقييم</div>
+            <span class="rms-badge ${noted > 0 ? 'has-notes' : 'all-ok'}">
+                <i class="fas ${noted > 0 ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
+                ${noted > 0 ? noted + ' ملاحظة' : 'لا توجد ملاحظات'}
+            </span>
+        </div>
+    `;
+
+    const pointsHtml = CHECK_POINTS.map(p => {
+        const entry = (ev[p.key]) || { note: null };
+        const hasNote = !!entry.note;
+        let noteHtml = '';
+        if (hasNote) {
+            const lines = String(entry.note).split('\n').filter(l => l.trim() !== '');
+            noteHtml = `<div class="item-note">${lines.map(l => `<span class="note-line">📝 ${escapeHtml(l)}</span>`).join('')}</div>`;
+        } else {
+            noteHtml = `<div class="item-status-ok">لا توجد ملاحظات</div>`;
+        }
+        return `
+            <div class="point-row ${hasNote ? 'has-note' : ''}">
+                <div class="item-icon">
+                    <i class="fas ${p.icon}"></i>
+                </div>
+                <div class="item-body">
+                    <div class="item-name">${p.name}</div>
+                    ${noteHtml}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    body.innerHTML = summaryHtml + pointsHtml;
+    document.getElementById('roomModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeRoomModal() {
+    document.getElementById('roomModal').classList.remove('open');
+    document.body.style.overflow = '';
+    currentRoom = null;
+}
+
+/* إغلاق النافذة بمفتاح Escape */
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeRoomModal();
+});
+
+/* ================================================================
+   أدوات مساعدة
+   ================================================================ */
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"]/g, m =>
+        m === '&' ? '&amp;' : m === '<' ? '&lt;' : m === '>' ? '&gt;' : '&quot;'
+    );
+}
+
+/* ================================================================
+   الإقلاع
+   ================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+    renderNav();
+    renderFloorPage(currentFloor);
+});
+</script>
+</body>
+</html>
